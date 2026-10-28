@@ -1,7 +1,12 @@
+
 package interpreter;
 
+import interpreter.view.TextMenu;
+
 public class Main {
+
     public static void main(String[] args) {
-        System.out.println("Toy Language Interpreter");
+        TextMenu menu = new TextMenu();
+        menu.run();
     }
 }

@@ -14,7 +14,8 @@ import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.repository.Repository;
 import org.junit.jupiter.api.Test;
-
+import interpreter.view.Examples;
+import interpreter.model.stmt.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ControllerTest {
@@ -71,4 +72,48 @@ public class ControllerTest {
         assertThrows(StatementException.class,
                 () -> controller.oneStep(state));
     }
+
+
+    @Test
+    void testExample2() throws MyException {
+
+        PrgState state = new PrgState(
+                new MyStack<>(),
+                new MyDictionary<>(),
+                new MyList<>(),
+                Examples.EX2
+        );
+
+        Controller controller = new Controller(
+                new Repository(state), false
+        );
+
+        controller.allStep();
+
+        assertTrue(state.getExeStack().isEmpty());
+        assertEquals(1, state.getOut().size());
+        assertEquals(new IntValue(18), state.getOut().get(0));
+    }
+
+    @Test
+    void testExample3() throws MyException {
+
+        PrgState state = new PrgState(
+                new MyStack<>(),
+                new MyDictionary<>(),
+                new MyList<>(),
+                Examples.EX3
+        );
+
+        Controller controller = new Controller(
+                new Repository(state), false
+        );
+
+        controller.allStep();
+
+        assertTrue(state.getExeStack().isEmpty());
+        assertEquals(1, state.getOut().size());
+        assertEquals(new IntValue(2), state.getOut().get(0));
+    }
+
 }
