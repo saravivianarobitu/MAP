@@ -49,4 +49,46 @@ public class MyDictionaryTest {
 
         assertThrows(ADTException.class, () -> dict.update("a", 20));
     }
+
+
+    @Test
+    void testRemove() throws ADTException {
+
+        IDictionary<String, Integer> dict = new MyDictionary<>();
+
+        dict.put("a", 10);
+
+        dict.remove("a");
+
+        assertFalse(dict.isDefined("a"));
+    }
+
+    @Test
+    void testRemoveMissingKey() {
+
+        IDictionary<String, Integer> dict = new MyDictionary<>();
+
+        assertThrows(
+                ADTException.class,
+                () -> dict.remove("a")
+        );
+    }
+
+    @Test
+    void testToMap() {
+
+        IDictionary<String, Integer> dict = new MyDictionary<>();
+
+        dict.put("a", 10);
+
+        var map = dict.toMap();
+
+        assertEquals(10, map.get("a"));
+
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> map.put("b", 20)
+        );
+    }
+
 }

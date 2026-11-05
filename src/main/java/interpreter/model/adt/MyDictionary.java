@@ -1,6 +1,7 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,6 +19,7 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
         if (!dictionary.containsKey(key)) {
             throw new ADTException("key not found");
         }
+
         return dictionary.get(key);
     }
 
@@ -31,7 +33,22 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
         if (!dictionary.containsKey(key)) {
             throw new ADTException("key not found");
         }
+
         dictionary.put(key, value);
+    }
+
+    @Override
+    public void remove(K key) throws ADTException {
+        if (!dictionary.containsKey(key)) {
+            throw new ADTException("key not found");
+        }
+
+        dictionary.remove(key);
+    }
+
+    @Override
+    public Map<K, V> toMap() {
+        return Map.copyOf(dictionary);
     }
 
     @Override
