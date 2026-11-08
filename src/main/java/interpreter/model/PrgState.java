@@ -3,27 +3,62 @@ package interpreter.model;
 import interpreter.model.adt.IStack;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IList;
+import interpreter.model.adt.MyStack;
+import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyList;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
+import interpreter.model.value.StringValue;
+
+import java.io.BufferedReader;
 
 public class PrgState {
 
     private IStack<IStmt> exeStack;
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
+
+    // NOU PENTRU A3
+    private IDictionary<StringValue, BufferedReader> fileTable;
+
     private final IStmt originalProgram;
 
-    public PrgState(IStack<IStmt> exeStack,
-                    IDictionary<String, IValue> symTable,
-                    IList<IValue> out,
-                    IStmt program) {
-
+    // CONSTRUCTORUL NOU PENTRU A3
+    public PrgState(
+            IStack<IStmt> exeStack,
+            IDictionary<String, IValue> symTable,
+            IList<IValue> out,
+            IDictionary<StringValue, BufferedReader> fileTable,
+            IStmt program
+    ) {
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
+        this.fileTable = fileTable;
         this.originalProgram = program;
 
         exeStack.push(program);
+    }
+
+    // PASTRAM CONSTRUCTORUL VECHI PENTRU TESTELE A2
+    public PrgState(
+            IStack<IStmt> exeStack,
+            IDictionary<String, IValue> symTable,
+            IList<IValue> out,
+            IStmt program
+    ) {
+        this(exeStack, symTable, out, new MyDictionary<>(), program);
+    }
+
+    // NOU PENTRU A3
+    public static PrgState of(IStmt program) {
+        return new PrgState(
+                new MyStack<>(),
+                new MyDictionary<>(),
+                new MyList<>(),
+                new MyDictionary<>(),
+                program
+        );
     }
 
     public IStack<IStmt> getExeStack() {
@@ -38,6 +73,11 @@ public class PrgState {
         return out;
     }
 
+    // A3
+    public IDictionary<StringValue, BufferedReader> getFileTable() {
+        return fileTable;
+    }
+
     public IStmt getOriginalProgram() {
         return originalProgram;
     }
@@ -46,6 +86,7 @@ public class PrgState {
     public String toString() {
         return "ExeStack: " + exeStack +
                 "\nSymTable: " + symTable +
-                "\nOut: " + out;
+                "\nOut: " + out +
+                "\nFileTable: " + fileTable.toMap().keySet();
     }
 }
