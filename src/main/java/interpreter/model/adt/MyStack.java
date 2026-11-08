@@ -1,8 +1,10 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
+
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 
 public class MyStack<T> implements IStack<T> {
 
@@ -18,12 +20,19 @@ public class MyStack<T> implements IStack<T> {
         if (stack.isEmpty()) {
             throw new ADTException("pop from an empty stack");
         }
+
         return stack.pop();
     }
 
     @Override
     public boolean isEmpty() {
         return stack.isEmpty();
+    }
+
+    // A3
+    @Override
+    public List<T> toList() {
+        return List.copyOf(stack);
     }
 
     @Override

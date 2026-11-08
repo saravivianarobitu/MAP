@@ -37,4 +37,26 @@ public class MyListTest {
         assertThrows(ADTException.class, () -> list.get(5));
         assertThrows(ADTException.class, () -> list.get(-1));
     }
+
+    @Test
+    void testToList() {
+
+        IList<Integer> list = new MyList<>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        var copy = list.toList();
+
+        assertEquals(
+                java.util.List.of(10, 20, 30),
+                copy
+        );
+
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> copy.add(40)
+        );
+    }
 }

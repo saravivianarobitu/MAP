@@ -1,6 +1,7 @@
 package interpreter.model.adt;
 
 import interpreter.exceptions.ADTException;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,12 +19,19 @@ public class MyList<T> implements IList<T> {
         if (index < 0 || index >= list.size()) {
             throw new ADTException("index out of bounds");
         }
+
         return list.get(index);
     }
 
     @Override
     public int size() {
         return list.size();
+    }
+
+    //  A3
+    @Override
+    public List<T> toList() {
+        return List.copyOf(list);
     }
 
     @Override
