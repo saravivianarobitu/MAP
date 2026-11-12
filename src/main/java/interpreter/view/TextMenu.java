@@ -1,68 +1,50 @@
-
 package interpreter.view;
 
-import interpreter.controller.Controller;
-import interpreter.exceptions.MyException;
-import interpreter.model.PrgState;
-import interpreter.model.adt.*;
-import interpreter.model.stmt.IStmt;
-import interpreter.repository.Repository;
-
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Scanner;
 
 public class TextMenu {
 
-    public void run() {
+    private final Map<String, Command> commands =
+            new LinkedHashMap<>();
+
+    public void addCommand(Command command) {
+        commands.put(command.getKey(), command);
+    }
+
+    private void printMenu() {
+
+        for (Command command : commands.values()) {
+
+            System.out.printf(
+                    "%4s : %s%n",
+                    command.getKey(),
+                    command.getDescription()
+            );
+        }
+    }
+
+    public void show() {
 
         Scanner scanner = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\nToy Language Interpreter");
-            System.out.println("1. Run example 1");
-            System.out.println("2. Run example 2");
-            System.out.println("3. Run example 3");
-            System.out.println("0. Exit");
-            System.out.print("Choose: ");
 
-            String option = scanner.nextLine();
+            printMenu();
 
-            if (option.equals("0")) {
-                break;
+            System.out.print("Input the option: ");
+
+            String option = scanner.nextLine().strip();
+
+            Command command = commands.get(option);
+
+            if (command == null) {
+                System.out.println("Invalid option");
+                continue;
             }
 
-            IStmt program;
-
-            switch (option) {
-                case "1":
-                    program = Examples.EX1;
-                    break;
-                case "2":
-                    program = Examples.EX2;
-                    break;
-                case "3":
-                    program = Examples.EX3;
-                    break;
-                default:
-                    System.out.println("Invalid option");
-                    continue;
-            }
-
-            PrgState state = new PrgState(
-                    new MyStack<>(),
-                    new MyDictionary<>(),
-                    new MyList<>(),
-                    program
-            );
-
-            Controller controller = new Controller(
-                    new Repository(state), true
-            );
-
-            try {
-                controller.allStep();
-            } catch (MyException e) {
-                System.out.println("Error: " + e.getMessage());
-            }
+            command.execute();
         }
     }
 }
