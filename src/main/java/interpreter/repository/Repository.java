@@ -35,7 +35,7 @@ public class Repository implements IRepository {
         return programs.get(0);
     }
 
-    // NOU PENTRU A3
+    // A3
     @Override
     public void logPrgStateExec() throws MyException {
 
@@ -45,7 +45,13 @@ public class Repository implements IRepository {
                 )
         )) {
 
-            logFile.println(getCrtPrg().toString());
+            logFile.println(getCrtPrg().toLogString());
+
+            if (logFile.checkError()) {
+                throw new RepositoryException(
+                        "cannot write the log file " + logFilePath
+                );
+            }
 
         } catch (IOException e) {
 

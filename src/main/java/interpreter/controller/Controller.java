@@ -34,12 +34,17 @@ public class Controller {
 
         PrgState prg = repo.getCrtPrg();
 
+        repo.logPrgStateExec();
+
         if (displayFlag) {
             System.out.println(prg);
         }
 
         while (!prg.getExeStack().isEmpty()) {
+
             oneStep(prg);
+
+            repo.logPrgStateExec();
 
             if (displayFlag) {
                 System.out.println(prg);
