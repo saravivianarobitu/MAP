@@ -1,29 +1,44 @@
 package interpreter.model;
 
-import interpreter.model.adt.IStack;
-import interpreter.model.adt.IDictionary;
-import interpreter.model.adt.IList;
-import interpreter.model.adt.MyStack;
-import interpreter.model.adt.MyDictionary;
-import interpreter.model.adt.MyList;
+import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
+import java.util.TreeMap;
 
 public class PrgState {
 
+    // Structures used by the interpreter
     private IStack<IStmt> exeStack;
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
-
-    // A3
     private IDictionary<StringValue, BufferedReader> fileTable;
+    private IHeap heap;
 
     private final IStmt originalProgram;
 
-    // CONSTRUCTOR for A3
+    // Creates a program state with all five structures
+    public PrgState(
+            IStack<IStmt> exeStack,
+            IDictionary<String, IValue> symTable,
+            IList<IValue> out,
+            IDictionary<StringValue, BufferedReader> fileTable,
+            IHeap heap,
+            IStmt program
+    ) {
+        this.exeStack = exeStack;
+        this.symTable = symTable;
+        this.out = out;
+        this.fileTable = fileTable;
+        this.heap = heap;
+        this.originalProgram = program;
+
+        exeStack.push(program);
+    }
+
+    // Old A3 constructor
     public PrgState(
             IStack<IStmt> exeStack,
             IDictionary<String, IValue> symTable,
@@ -31,36 +46,32 @@ public class PrgState {
             IDictionary<StringValue, BufferedReader> fileTable,
             IStmt program
     ) {
-        this.exeStack = exeStack;
-        this.symTable = symTable;
-        this.out = out;
-        this.fileTable = fileTable;
-        this.originalProgram = program;
-
-        exeStack.push(program);
+        this(exeStack, symTable, out, fileTable, new MyHeap(), program);
     }
 
-    // old constructor A2 for tests
+    // Old A2 constructor
     public PrgState(
             IStack<IStmt> exeStack,
             IDictionary<String, IValue> symTable,
             IList<IValue> out,
             IStmt program
     ) {
-        this(exeStack, symTable, out, new MyDictionary<>(), program);
+        this(exeStack, symTable, out, new MyDictionary<>(), new MyHeap(), program);
     }
 
-    // A3
+    // Creates a new program state with empty structures
     public static PrgState of(IStmt program) {
         return new PrgState(
-                new MyStack<>(),        //instructions stack
-                new MyDictionary<>(),   //SymTable, variables dictionary
-                new MyList<>(),         //Out, result list
-                new MyDictionary<>(),   //FileTable, opened files dictionary
-                program                 //the program we want to execute
+                new MyStack<>(),
+                new MyDictionary<>(),
+                new MyList<>(),
+                new MyDictionary<>(),
+                new MyHeap(),
+                program
         );
     }
 
+    // Getters for the program structures
     public IStack<IStmt> getExeStack() {
         return exeStack;
     }
@@ -73,23 +84,29 @@ public class PrgState {
         return out;
     }
 
-    // A3
     public IDictionary<StringValue, BufferedReader> getFileTable() {
         return fileTable;
+    }
+
+    public IHeap getHeap() {
+        return heap;
     }
 
     public IStmt getOriginalProgram() {
         return originalProgram;
     }
 
+    // Displays the current program state
     @Override
     public String toString() {
         return "ExeStack: " + exeStack +
                 "\nSymTable: " + symTable +
                 "\nOut: " + out +
-                "\nFileTable: " + fileTable.toMap().keySet();
+                "\nFileTable: " + fileTable.toMap().keySet() +
+                "\nHeap: " + new TreeMap<>(heap.getContent());
     }
 
+    // Converts the program state into a string for logging
     public String toLogString() {
 
         var sb = new StringBuilder();
@@ -119,6 +136,16 @@ public class PrgState {
 
         fileTable.toMap().keySet().forEach(
                 f -> sb.append(f.val()).append('\n')
+        );
+
+        // Adds the heap to the log in sorted order
+        sb.append("Heap:\n");
+
+        new TreeMap<>(heap.getContent()).forEach(
+                (address, value) -> sb.append(address)
+                        .append(" --> ")
+                        .append(value)
+                        .append('\n')
         );
 
         return sb.toString();
