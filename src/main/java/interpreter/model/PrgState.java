@@ -18,12 +18,12 @@ public class PrgState {
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
 
-    // NOU PENTRU A3
+    // A3
     private IDictionary<StringValue, BufferedReader> fileTable;
 
     private final IStmt originalProgram;
 
-    // CONSTRUCTORUL NOU PENTRU A3
+    // CONSTRUCTOR for A3
     public PrgState(
             IStack<IStmt> exeStack,
             IDictionary<String, IValue> symTable,
@@ -40,7 +40,7 @@ public class PrgState {
         exeStack.push(program);
     }
 
-    // PASTRAM CONSTRUCTORUL VECHI PENTRU TESTELE A2
+    // old constructor A2 for tests
     public PrgState(
             IStack<IStmt> exeStack,
             IDictionary<String, IValue> symTable,
@@ -50,14 +50,14 @@ public class PrgState {
         this(exeStack, symTable, out, new MyDictionary<>(), program);
     }
 
-    // NOU PENTRU A3
+    // A3
     public static PrgState of(IStmt program) {
         return new PrgState(
-                new MyStack<>(),
-                new MyDictionary<>(),
-                new MyList<>(),
-                new MyDictionary<>(),
-                program
+                new MyStack<>(),        //instructions stack
+                new MyDictionary<>(),   //SymTable, variables dictionary
+                new MyList<>(),         //Out, result list
+                new MyDictionary<>(),   //FileTable, opened files dictionary
+                program                 //the program we want to execute
         );
     }
 

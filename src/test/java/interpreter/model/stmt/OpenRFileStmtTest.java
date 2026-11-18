@@ -38,7 +38,7 @@ public class OpenRFileStmtTest {
 
         assertTrue(state.getFileTable().isDefined(fileName));
 
-        // Închidem fișierul pentru a elibera resursele.
+
         state.getFileTable().lookup(fileName).close();
     }
 

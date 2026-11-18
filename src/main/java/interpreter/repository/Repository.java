@@ -16,16 +16,16 @@ public class Repository implements IRepository {
 
     private final List<PrgState> programs = new ArrayList<>();
 
-    // NOU PENTRU A3
+    // A3
     private final String logFilePath;
 
-    // CONSTRUCTOR NOU
+    // new constructor
     public Repository(PrgState state, String logFilePath) {
         programs.add(state);
         this.logFilePath = logFilePath;
     }
 
-    // PASTRAM CONSTRUCTORUL VECHI PENTRU A2
+    // old constructor for a2
     public Repository(PrgState state) {
         this(state, "log.txt");
     }
@@ -45,7 +45,7 @@ public class Repository implements IRepository {
                 )
         )) {
 
-            logFile.println(getCrtPrg().toLogString());
+            logFile.println(getCrtPrg().toLogString());             //get the current state of the program and save it in the log file
 
             if (logFile.checkError()) {
                 throw new RepositoryException(

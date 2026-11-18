@@ -1,4 +1,3 @@
-
 package interpreter.view;
 
 import interpreter.model.exp.*;
@@ -8,7 +7,8 @@ import interpreter.model.value.*;
 
 public class Examples {
 
-    // Ex1: int v; v = 2; print(v)
+    // EX1: Declare an integer variable, assign 2 to it, and print its value.
+    // Expected output: 2
     public static final IStmt EX1 = new CompStmt(
             new VarDeclStmt("v", new IntType()),
             new CompStmt(
@@ -17,7 +17,10 @@ public class Examples {
             )
     );
 
-    // Ex2: int a; int b; a = 2 + 3 * 5; b = a + 1; print(b)
+    // EX2: Declare two integers, evaluate arithmetic expressions, and print b.
+    // a = 2 + 3 * 5 = 17
+    // b = a + 1 = 18
+    // Expected output: 18
     public static final IStmt EX2 = new CompStmt(
             new VarDeclStmt("a", new IntType()),
             new CompStmt(
@@ -45,8 +48,9 @@ public class Examples {
             )
     );
 
-    // Ex3: bool a; int v; a = true;
-    // if a then v = 2 else v = 3; print(v)
+    // EX3: Declare a boolean and an integer.
+    // If a is true, assign 2 to v; otherwise, assign 3.
+    // Expected output: 2
     public static final IStmt EX3 = new CompStmt(
             new VarDeclStmt("a", new BoolType()),
             new CompStmt(
@@ -65,48 +69,75 @@ public class Examples {
             )
     );
 
+
+    // EX4: Demonstrates file operations introduced in Assignment 3.
+    // The method receives the name of the file we want to read.
+    // CompStmt is used to execute multiple statements in order.
     public static IStmt fileExample(String fileName) {
 
         return new CompStmt(
+
+                // Declare a string variable to store the file name.
+                // Its default value is an empty string.
                 new VarDeclStmt("varf", new StringType()),
 
                 new CompStmt(
+
+                        // Assign the file name received as a parameter to varf.
                         new AssignStmt(
                                 "varf",
                                 new ValueExp(new StringValue(fileName))
                         ),
 
                         new CompStmt(
+
+                                // Open the file for reading.
+                                // A BufferedReader is created and stored in FileTable.
                                 new OpenRFileStmt(new VarExp("varf")),
 
                                 new CompStmt(
+
+                                        // Declare an integer variable to store the values read.
+                                        // Its initial value is 0.
                                         new VarDeclStmt(
                                                 "varc",
                                                 new IntType()
                                         ),
 
                                         new CompStmt(
+
+                                                // Read the first line from the file.
+                                                // Convert it to an integer and store it in varc.
                                                 new ReadFileStmt(
                                                         new VarExp("varf"),
                                                         "varc"
                                                 ),
 
                                                 new CompStmt(
+
+                                                        // Print the first value stored in varc.
+                                                        // The value is added to the Out list.
                                                         new PrintStmt(
                                                                 new VarExp("varc")
                                                         ),
 
                                                         new CompStmt(
+
+                                                                // Read the next line from the same file.
+                                                                // The new value replaces the old value of varc.
                                                                 new ReadFileStmt(
                                                                         new VarExp("varf"),
                                                                         "varc"
                                                                 ),
 
                                                                 new CompStmt(
+
+                                                                        // Print the second value.
                                                                         new PrintStmt(
                                                                                 new VarExp("varc")
                                                                         ),
 
+                                                                        // Close the file and remove it from FileTable.
                                                                         new CloseRFileStmt(
                                                                                 new VarExp("varf")
                                                                         )
@@ -120,24 +151,50 @@ public class Examples {
         );
     }
 
+    // Create EX4 using the test.in file.
+    // The file contains 15 and 50 on separate lines.
+    // Expected output: 15, 50
     public static final IStmt EX4 = fileExample("test.in");
 
 
+    // EX5: Demonstrates relational expressions introduced in Assignment 3.
+    // Declare two integers, compare them, and print the smaller value.
+    // Expected output: 5
     public static final IStmt EX5 = new CompStmt(
+
+            // Declare integer variable a.
             new VarDeclStmt("a", new IntType()),
+
             new CompStmt(
+
+                    // Declare integer variable b.
                     new VarDeclStmt("b", new IntType()),
+
                     new CompStmt(
+
+                            // Assign 5 to a.
                             new AssignStmt("a", new ValueExp(new IntValue(5))),
+
                             new CompStmt(
+
+                                    // Assign 7 to b.
                                     new AssignStmt("b", new ValueExp(new IntValue(7))),
+
+                                    // Execute one of the two branches based on the condition.
                                     new IfStmt(
+
+                                            // Compare a and b using the less-than operator (<).
+                                            // RelationalExp returns a BoolValue.
                                             new RelationalExp(
                                                     RelOp.LT,
                                                     new VarExp("a"),
                                                     new VarExp("b")
                                             ),
+
+                                            // THEN: If a < b is true, print a.
                                             new PrintStmt(new VarExp("a")),
+
+                                            // ELSE: If a < b is false, print b.
                                             new PrintStmt(new VarExp("b"))
                                     )
                             )
