@@ -19,28 +19,28 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
 
-        // verify if the variable exists
+        // Verify if the variable exists
         if (!symTable.isDefined(varName)) {
             throw new StatementException(
                     "readFile: variable " + varName + " was not declared"
             );
         }
 
-        // verify if the variable is an int
+        // Verify if the variable is an int
         if (!symTable.lookup(varName).getType().equals(new IntType())) {
             throw new StatementException(
                     "readFile: variable " + varName + " is not an integer"
             );
         }
 
-        // evaluate the expression and see if it is a StringValue
-        if (!(exp.eval(symTable) instanceof StringValue fileName)) {
+        // Evaluate the expression using the heap
+        if (!(exp.eval(symTable, state.getHeap()) instanceof StringValue fileName)) {
             throw new StatementException(
                     "readFile: " + exp + " is not a string"
             );
         }
 
-        // verify if the file is opened
+        // Verify if the file is opened
         if (!fileTable.isDefined(fileName)) {
             throw new StatementException(
                     "readFile: file " + fileName + " is not open"

@@ -17,7 +17,8 @@ public record AssignStmt(String id, IExp exp) implements IStmt {
             throw new StatementException("variable " + id + " was not declared");
         }
 
-        IValue val = exp.eval(symTable);
+        // Evaluate the expression using the heap
+        IValue val = exp.eval(symTable, state.getHeap());
 
         if (!val.getType().equals(symTable.lookup(id).getType())) {
             throw new StatementException(

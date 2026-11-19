@@ -17,14 +17,14 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
 
-        // check if the expression is StringValue
-        if (!(exp.eval(symTable) instanceof StringValue fileName)) {
+        // Check if the expression is StringValue
+        if (!(exp.eval(symTable, state.getHeap()) instanceof StringValue fileName)) {
             throw new StatementException(
                     "closeRFile: " + exp + " is not a string"
             );
         }
 
-        // check if the file is opened
+        // Check if the file is opened
         if (!fileTable.isDefined(fileName)) {
             throw new StatementException(
                     "closeRFile: file " + fileName + " is not open"

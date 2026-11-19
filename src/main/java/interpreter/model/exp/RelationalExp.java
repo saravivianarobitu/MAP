@@ -3,19 +3,26 @@ package interpreter.model.exp;
 import interpreter.exceptions.ExpressionException;
 import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
+import interpreter.model.adt.IHeap;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
 
 public record RelationalExp(RelOp op, IExp left, IExp right) implements IExp {
+
+    // Compares two integer expressions
     @Override
-    public IValue eval(IDictionary<String, IValue> symTable) throws MyException {
-        IValue leftValue = left.eval(symTable);
+    public IValue eval(IDictionary<String, IValue> symTable, IHeap heap)
+            throws MyException {
+
+        IValue leftValue = left.eval(symTable, heap);
+
         if (!(leftValue instanceof IntValue n1)) {
             throw new ExpressionException("first operand is not an integer");
         }
 
-        IValue rightValue = right.eval(symTable);
+        IValue rightValue = right.eval(symTable, heap);
+
         if (!(rightValue instanceof IntValue n2)) {
             throw new ExpressionException("second operand is not an integer");
         }

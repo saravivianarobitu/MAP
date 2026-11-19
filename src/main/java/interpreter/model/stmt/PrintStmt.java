@@ -1,4 +1,3 @@
-
 package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
@@ -11,7 +10,8 @@ public record PrintStmt(IExp exp) implements IStmt {
     @Override
     public PrgState execute(PrgState state) throws MyException {
 
-        IValue value = exp.eval(state.getSymTable());
+        // Evaluate the expression using the heap
+        IValue value = exp.eval(state.getSymTable(), state.getHeap());
 
         state.getOut().add(value);
 
