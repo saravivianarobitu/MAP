@@ -201,4 +201,131 @@ public class Examples {
                     )
             )
     );
+
+
+    // Combines multiple statements into one program
+    private static IStmt sequence(IStmt... statements) {
+        if (statements.length == 0) {
+            return new NopStmt();
+        }
+
+        IStmt result = statements[statements.length - 1];
+
+        for (int i = statements.length - 2; i >= 0; i--) {
+            result = new CompStmt(statements[i], result);
+        }
+
+        return result;
+    }
+
+    // EX6: Allocate two references and print their addresses
+    // Expected output: (1, int), (2, Ref(int))
+    public static final IStmt EX6 = sequence(
+            new VarDeclStmt("v", new RefType(new IntType())),
+            new NewStmt("v", new ValueExp(new IntValue(20))),
+
+            new VarDeclStmt("a",
+                    new RefType(new RefType(new IntType()))),
+
+            new NewStmt("a", new VarExp("v")),
+
+            new PrintStmt(new VarExp("v")),
+            new PrintStmt(new VarExp("a"))
+    );
+
+    // EX7: Read values from the heap
+    // Expected output: 20, 25
+    public static final IStmt EX7 = sequence(
+            new VarDeclStmt("v", new RefType(new IntType())),
+            new NewStmt("v", new ValueExp(new IntValue(20))),
+
+            new VarDeclStmt("a",
+                    new RefType(new RefType(new IntType()))),
+
+            new NewStmt("a", new VarExp("v")),
+
+            new PrintStmt(new ReadHeapExp(new VarExp("v"))),
+
+            new PrintStmt(
+                    new ArithExp(
+                            ArithOp.ADD,
+                            new ReadHeapExp(
+                                    new ReadHeapExp(new VarExp("a"))
+                            ),
+                            new ValueExp(new IntValue(5))
+                    )
+            )
+    );
+
+    // EX8: Modify a value stored in the heap
+    // Expected output: 20, 35
+    public static final IStmt EX8 = sequence(
+            new VarDeclStmt("v", new RefType(new IntType())),
+
+            new NewStmt("v", new ValueExp(new IntValue(20))),
+
+            new PrintStmt(new ReadHeapExp(new VarExp("v"))),
+
+            new WriteHeapStmt("v", new ValueExp(new IntValue(30))),
+
+            new PrintStmt(
+                    new ArithExp(
+                            ArithOp.ADD,
+                            new ReadHeapExp(new VarExp("v")),
+                            new ValueExp(new IntValue(5))
+                    )
+            )
+    );
+
+    // EX9: Tests the safe garbage collector
+    // Expected output: 20
+    public static final IStmt EX9 = sequence(
+            new VarDeclStmt("v", new RefType(new IntType())),
+
+            new NewStmt("v", new ValueExp(new IntValue(20))),
+
+            new VarDeclStmt("a",
+                    new RefType(new RefType(new IntType()))),
+
+            new NewStmt("a", new VarExp("v")),
+
+            new NewStmt("v", new ValueExp(new IntValue(30))),
+
+            new PrintStmt(
+                    new ReadHeapExp(
+                            new ReadHeapExp(new VarExp("a"))
+                    )
+            )
+    );
+
+    // EX10: Countdown using a while loop
+    // Expected output: 4, 3, 2, 1, 0
+    public static final IStmt EX10 = sequence(
+            new VarDeclStmt("v", new IntType()),
+
+            new AssignStmt("v", new ValueExp(new IntValue(4))),
+
+            new WhileStmt(
+                    new RelationalExp(
+                            RelOp.GT,
+                            new VarExp("v"),
+                            new ValueExp(new IntValue(0))
+                    ),
+
+                    new CompStmt(
+                            new PrintStmt(new VarExp("v")),
+
+                            new AssignStmt(
+                                    "v",
+                                    new ArithExp(
+                                            ArithOp.SUB,
+                                            new VarExp("v"),
+                                            new ValueExp(new IntValue(1))
+                                    )
+                            )
+                    )
+            ),
+
+            new PrintStmt(new VarExp("v"))
+    );
 }
