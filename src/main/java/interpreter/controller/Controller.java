@@ -1,4 +1,3 @@
-
 package interpreter.controller;
 
 import interpreter.exceptions.MyException;
@@ -17,6 +16,7 @@ public class Controller {
         this.displayFlag = displayFlag;
     }
 
+    // Executes the statement at the top of the stack
     public PrgState oneStep(PrgState state) throws MyException {
 
         var stack = state.getExeStack();
@@ -30,6 +30,7 @@ public class Controller {
         return crtStmt.execute(state);
     }
 
+    // Executes the entire program
     public void allStep() throws MyException {
 
         PrgState prg = repo.getCrtPrg();
@@ -44,6 +45,20 @@ public class Controller {
 
             oneStep(prg);
 
+            // Log the state before garbage collection
+            repo.logPrgStateExec();
+
+            // Remove unreachable heap locations
+            prg.getHeap().setContent(
+                    GarbageCollector.safeGarbageCollector(
+                            GarbageCollector.getAddrFromSymTable(
+                                    prg.getSymTable().toMap().values()
+                            ),
+                            prg.getHeap().getContent()
+                    )
+            );
+
+            // Log the state after garbage collection
             repo.logPrgStateExec();
 
             if (displayFlag) {
