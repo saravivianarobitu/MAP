@@ -1,11 +1,14 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
+import interpreter.exceptions.StatementException;
 import interpreter.model.adt.*;
 import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
+import java.util.Optional;
 import java.util.TreeMap;
 
 public class PrgState {
@@ -18,6 +21,15 @@ public class PrgState {
     private IHeap heap;
 
     private final IStmt originalProgram;
+
+    // Unique ID for each program state
+    private final int id;
+    private static int nextId = 1;
+
+    // Generates a unique ID in a thread-safe way
+    private static synchronized int newId() {
+        return nextId++;
+    }
 
     // Creates a program state with all five structures
     public PrgState(
@@ -34,6 +46,7 @@ public class PrgState {
         this.fileTable = fileTable;
         this.heap = heap;
         this.originalProgram = program;
+        this.id = newId();
 
         exeStack.push(program);
     }
@@ -71,6 +84,28 @@ public class PrgState {
         );
     }
 
+    // Returns the unique ID of the program state
+    public int getId() {
+        return id;
+    }
+
+    // Checks whether the program still has statements to execute
+    public boolean isNotCompleted() {
+        return !exeStack.isEmpty();
+    }
+
+    // Executes the statement at the top of the stack
+    public Optional<PrgState> oneStep() throws MyException {
+
+        if (exeStack.isEmpty()) {
+            throw new StatementException("program state stack is empty");
+        }
+
+        IStmt crtStmt = exeStack.pop();
+
+        return crtStmt.execute(this);
+    }
+
     // Getters for the program structures
     public IStack<IStmt> getExeStack() {
         return exeStack;
@@ -99,7 +134,8 @@ public class PrgState {
     // Displays the current program state
     @Override
     public String toString() {
-        return "ExeStack: " + exeStack +
+        return "Id: " + id +
+                "\nExeStack: " + exeStack +
                 "\nSymTable: " + symTable +
                 "\nOut: " + out +
                 "\nFileTable: " + fileTable.toMap().keySet() +
@@ -110,6 +146,8 @@ public class PrgState {
     public String toLogString() {
 
         var sb = new StringBuilder();
+
+        sb.append("Id: ").append(id).append('\n');
 
         sb.append("ExeStack:\n");
 

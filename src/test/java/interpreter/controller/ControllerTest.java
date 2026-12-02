@@ -1,4 +1,3 @@
-
 package interpreter.controller;
 
 import interpreter.exceptions.MyException;
@@ -13,9 +12,10 @@ import interpreter.model.stmt.*;
 import interpreter.model.type.IntType;
 import interpreter.model.value.IntValue;
 import interpreter.repository.Repository;
-import org.junit.jupiter.api.Test;
 import interpreter.view.Examples;
-import interpreter.model.stmt.*;
+
+import org.junit.jupiter.api.Test;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ControllerTest {
@@ -54,25 +54,13 @@ public class ControllerTest {
     @Test
     void testEmptyStack() throws MyException {
 
-        IStmt program = new NopStmt();
+        PrgState state = PrgState.of(new NopStmt());
 
-        PrgState state = new PrgState(
-                new MyStack<>(),
-                new MyDictionary<>(),
-                new MyList<>(),
-                program
-        );
-
-        Controller controller = new Controller(
-                new Repository(state), false
-        );
-
-        controller.oneStep(state);
+        state.oneStep();
 
         assertThrows(StatementException.class,
-                () -> controller.oneStep(state));
+                () -> state.oneStep());
     }
-
 
     @Test
     void testExample2() throws MyException {
@@ -115,5 +103,4 @@ public class ControllerTest {
         assertEquals(1, state.getOut().size());
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
-
 }
