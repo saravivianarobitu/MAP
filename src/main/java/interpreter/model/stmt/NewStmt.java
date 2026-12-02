@@ -7,10 +7,12 @@ import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
+import java.util.Optional;
+
 public record NewStmt(String varName, IExp exp) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
 
         var symTable = state.getSymTable();
 
@@ -39,7 +41,7 @@ public record NewStmt(String varName, IExp exp) implements IStmt {
 
         symTable.update(varName, new RefValue(address, ref.locationType()));
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

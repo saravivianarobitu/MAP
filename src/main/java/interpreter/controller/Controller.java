@@ -6,6 +6,8 @@ import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.IRepository;
 
+import java.util.Optional;
+
 public class Controller {
 
     private final IRepository repo;
@@ -17,7 +19,7 @@ public class Controller {
     }
 
     // Executes the statement at the top of the stack
-    public PrgState oneStep(PrgState state) throws MyException {
+    public Optional<PrgState> oneStep(PrgState state) throws MyException {
 
         var stack = state.getExeStack();
 

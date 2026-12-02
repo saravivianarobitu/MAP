@@ -9,11 +9,12 @@ import interpreter.model.value.StringValue;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record OpenRFileStmt(IExp exp) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
 
         // Evaluate the file name using the heap
         if (!(exp.eval(state.getSymTable(), state.getHeap()) instanceof StringValue fileName)) {
@@ -44,7 +45,7 @@ public record OpenRFileStmt(IExp exp) implements IStmt {
             );
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

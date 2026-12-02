@@ -10,37 +10,34 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
 
         var symTable = state.getSymTable();
         var fileTable = state.getFileTable();
 
-        // Verify if the variable exists
         if (!symTable.isDefined(varName)) {
             throw new StatementException(
-                    "readFile: variable " + varName + " was not declared"
+                    "readFile: variable " + varName + " is not declared"
             );
         }
 
-        // Verify if the variable is an int
         if (!symTable.lookup(varName).getType().equals(new IntType())) {
             throw new StatementException(
                     "readFile: variable " + varName + " is not an integer"
             );
         }
 
-        // Evaluate the expression using the heap
         if (!(exp.eval(symTable, state.getHeap()) instanceof StringValue fileName)) {
             throw new StatementException(
                     "readFile: " + exp + " is not a string"
             );
         }
 
-        // Verify if the file is opened
         if (!fileTable.isDefined(fileName)) {
             throw new StatementException(
                     "readFile: file " + fileName + " is not open"
@@ -52,24 +49,17 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
             String line = reader.readLine();
 
-            int value;
-
-            if (line == null) {
-                value = 0;
-            } else {
-                value = Integer.parseInt(line.strip());
-            }
+            int value = line == null ? 0 : Integer.parseInt(line.strip());
 
             symTable.update(varName, new IntValue(value));
 
         } catch (IOException | NumberFormatException e) {
             throw new StatementException(
-                    "readFile: cannot read file " + fileName +
-                            ": " + e.getMessage()
+                    "readFile: " + e.getMessage()
             );
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
