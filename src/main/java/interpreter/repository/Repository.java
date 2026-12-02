@@ -14,30 +14,36 @@ import java.util.List;
 
 public class Repository implements IRepository {
 
-    private final List<PrgState> programs = new ArrayList<>();
+    private List<PrgState> programs = new ArrayList<>();
 
-    // A3
     private final String logFilePath;
 
-    // new constructor
+    // Constructor with a custom log file
     public Repository(PrgState state, String logFilePath) {
         programs.add(state);
         this.logFilePath = logFilePath;
     }
 
-    // old constructor for a2
+    // Old constructor for A2
     public Repository(PrgState state) {
         this(state, "log.txt");
     }
 
+    // Returns a copy of the program states list
     @Override
-    public PrgState getCrtPrg() {
-        return programs.get(0);
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(programs);
     }
 
-    // A3
+    // Replaces the list of program states
     @Override
-    public void logPrgStateExec() throws MyException {
+    public void setPrgList(List<PrgState> prgList) {
+        programs = new ArrayList<>(prgList);
+    }
+
+    // Logs a specific program state
+    @Override
+    public void logPrgStateExec(PrgState state) throws MyException {
 
         try (var logFile = new PrintWriter(
                 new BufferedWriter(
@@ -45,7 +51,7 @@ public class Repository implements IRepository {
                 )
         )) {
 
-            logFile.println(getCrtPrg().toLogString());             //get the current state of the program and save it in the log file
+            logFile.println(state.toLogString());
 
             if (logFile.checkError()) {
                 throw new RepositoryException(
