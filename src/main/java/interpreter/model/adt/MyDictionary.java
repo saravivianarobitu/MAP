@@ -10,12 +10,12 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     private final Map<K, V> dictionary = new HashMap<>();
 
     @Override
-    public boolean isDefined(K key) {
+    public synchronized boolean isDefined(K key) {
         return dictionary.containsKey(key);
     }
 
     @Override
-    public V lookup(K key) throws ADTException {
+    public synchronized V lookup(K key) throws ADTException {
         if (!dictionary.containsKey(key)) {
             throw new ADTException("key not found");
         }
@@ -24,12 +24,12 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
-    public void put(K key, V value) {
+    public synchronized void put(K key, V value) {
         dictionary.put(key, value);
     }
 
     @Override
-    public void update(K key, V value) throws ADTException {
+    public synchronized void update(K key, V value) throws ADTException {
         if (!dictionary.containsKey(key)) {
             throw new ADTException("key not found");
         }
@@ -37,9 +37,9 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
         dictionary.put(key, value);
     }
 
-    //A3
+    // A3
     @Override
-    public void remove(K key) throws ADTException {
+    public synchronized void remove(K key) throws ADTException {
         if (!dictionary.containsKey(key)) {
             throw new ADTException("key not found");
         }
@@ -48,12 +48,22 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override
-    public Map<K, V> toMap() {
+    public synchronized Map<K, V> toMap() {
         return Map.copyOf(dictionary);
     }
 
+    // A5 - creates an independent copy of the dictionary
     @Override
-    public String toString() {
+    public synchronized IDictionary<K, V> copy() {
+        MyDictionary<K, V> copiedDictionary = new MyDictionary<>();
+
+        copiedDictionary.dictionary.putAll(dictionary);
+
+        return copiedDictionary;
+    }
+
+    @Override
+    public synchronized String toString() {
         return dictionary.toString();
     }
 }

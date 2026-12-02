@@ -13,8 +13,11 @@ public interface IDictionary<K, V> {
 
     void update(K key, V value) throws ADTException;
 
-    //A3
+    // A3
     void remove(K key) throws ADTException;
 
     Map<K, V> toMap();
+
+    // A5
+    IDictionary<K, V> copy();
 }
