@@ -21,9 +21,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class ControllerTest {
 
     @Test
-    void testSimpleProgram() throws MyException {
+    void testSimpleProgram() throws Exception {
 
-        // int v; v = 2; print(v)
         IStmt program = new CompStmt(
                 new VarDeclStmt("v", new IntType()),
                 new CompStmt(
@@ -47,7 +46,9 @@ public class ControllerTest {
         controller.allStep();
 
         assertTrue(state.getExeStack().isEmpty());
+
         assertEquals(new IntValue(2), state.getOut().get(0));
+
         assertEquals(1, state.getOut().size());
     }
 
@@ -58,12 +59,14 @@ public class ControllerTest {
 
         state.oneStep();
 
-        assertThrows(StatementException.class,
-                () -> state.oneStep());
+        assertThrows(
+                StatementException.class,
+                () -> state.oneStep()
+        );
     }
 
     @Test
-    void testExample2() throws MyException {
+    void testExample2() throws Exception {
 
         PrgState state = new PrgState(
                 new MyStack<>(),
@@ -79,12 +82,14 @@ public class ControllerTest {
         controller.allStep();
 
         assertTrue(state.getExeStack().isEmpty());
+
         assertEquals(1, state.getOut().size());
+
         assertEquals(new IntValue(18), state.getOut().get(0));
     }
 
     @Test
-    void testExample3() throws MyException {
+    void testExample3() throws Exception {
 
         PrgState state = new PrgState(
                 new MyStack<>(),
@@ -100,7 +105,9 @@ public class ControllerTest {
         controller.allStep();
 
         assertTrue(state.getExeStack().isEmpty());
+
         assertEquals(1, state.getOut().size());
+
         assertEquals(new IntValue(2), state.getOut().get(0));
     }
 }

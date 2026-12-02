@@ -24,18 +24,25 @@ public class RunExampleCommand extends Command {
             System.out.println(
                     "This example has already been executed."
             );
+
             return;
         }
 
         executed = true;
 
         try {
+
             controller.allStep();
 
         } catch (MyException e) {
-            System.out.println(
-                    "Error: " + e.getMessage()
-            );
+
+            System.out.println("Error: " + e.getMessage());
+
+        } catch (InterruptedException e) {
+
+            Thread.currentThread().interrupt();
+
+            System.out.println("Execution was interrupted.");
         }
     }
 }

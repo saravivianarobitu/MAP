@@ -24,7 +24,7 @@ public class A4ExamplesTest {
     Path dir;
 
     // Executes a program using the controller
-    private PrgState run(IStmt program) throws MyException {
+    private PrgState run(IStmt program) throws MyException, InterruptedException {
 
         PrgState state = PrgState.of(program);
 
@@ -42,7 +42,7 @@ public class A4ExamplesTest {
 
     // EX6: Tests reference allocation
     @Test
-    void testExample6() throws MyException {
+    void testExample6()  throws MyException, InterruptedException {
 
         PrgState state = run(Examples.EX6);
 
@@ -61,7 +61,7 @@ public class A4ExamplesTest {
 
     // EX7: Tests reading from the heap
     @Test
-    void testExample7() throws MyException {
+    void testExample7() throws MyException, InterruptedException {
 
         PrgState state = run(Examples.EX7);
 
@@ -71,7 +71,7 @@ public class A4ExamplesTest {
 
     // EX8: Tests writing to the heap
     @Test
-    void testExample8() throws MyException {
+    void testExample8() throws MyException, InterruptedException {
 
         PrgState state = run(Examples.EX8);
 
@@ -86,7 +86,7 @@ public class A4ExamplesTest {
 
     // EX9: Checks that the safe garbage collector keeps nested references
     @Test
-    void testExample9() throws MyException {
+    void testExample9() throws MyException, InterruptedException {
 
         PrgState state = run(Examples.EX9);
 
@@ -100,7 +100,7 @@ public class A4ExamplesTest {
 
     // EX10: Tests the while loop
     @Test
-    void testExample10() throws MyException {
+    void testExample10() throws MyException, InterruptedException {
 
         PrgState state = run(Examples.EX10);
 
