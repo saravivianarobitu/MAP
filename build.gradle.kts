@@ -29,3 +29,4 @@ tasks.named<JavaExec>("run") {
 tasks.named<Test>("test") {
     useJUnitPlatform()
 }
+

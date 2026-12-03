@@ -4,7 +4,6 @@ import interpreter.controller.Controller;
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.Repository;
-
 import interpreter.view.Examples;
 import interpreter.view.ExitCommand;
 import interpreter.view.RunExampleCommand;
@@ -16,7 +15,6 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // All example programs from A2, A3 and A4
         List<IStmt> programs = List.of(
                 Examples.EX1,
                 Examples.EX2,
@@ -27,16 +25,14 @@ public class Main {
                 Examples.EX7,
                 Examples.EX8,
                 Examples.EX9,
-                Examples.EX10
+                Examples.EX10,
+                Examples.EX11
         );
 
         TextMenu menu = new TextMenu();
 
-        menu.addCommand(
-                new ExitCommand("0", "exit")
-        );
+        menu.addCommand(new ExitCommand("0", "exit"));
 
-        // Creates a controller and log file for each program
         for (int i = 0; i < programs.size(); i++) {
 
             IStmt program = programs.get(i);
