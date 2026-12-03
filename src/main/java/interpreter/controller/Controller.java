@@ -95,7 +95,11 @@ public class Controller {
     }
 
     // Garbage collection using the SymTables of all active threads
-    private void collectGarbage(List<PrgState> prgList) {
+    void collectGarbage(List<PrgState> prgList) {
+
+        if (prgList.isEmpty()) {
+            return;
+        }
 
         Set<Integer> roots =
                 GarbageCollector.getAddrFromSymTable(
