@@ -2,8 +2,12 @@ package interpreter.model.stmt;
 
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import interpreter.exceptions.TypeCheckException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
+import interpreter.model.type.IType;
+import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 
@@ -47,6 +51,32 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
         heap.update(ref.address(), value);
 
         return Optional.empty();
+    }
+
+    // A6
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv)
+            throws MyException {
+
+        // Check if the variable exists
+        if (!typeEnv.isDefined(varName)) {
+            throw new TypeCheckException("wH: " + varName + " is not declared");
+        }
+
+        // Get the variable and expression types
+        IType typeVar = typeEnv.lookup(varName);
+        IType typeExp = exp.typecheck(typeEnv);
+
+        // Check if the reference type matches
+        if (!typeVar.equals(new RefType(typeExp))) {
+            throw new TypeCheckException(
+                    "wH: the variable has type " + typeVar
+                            + ", the expression has type " + typeExp
+            );
+        }
+
+        // Return the unchanged environment
+        return typeEnv;
     }
 
     @Override

@@ -5,6 +5,7 @@ import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.MyHeap;
 import interpreter.model.value.IValue;
+import interpreter.model.type.IType;
 
 public interface IExp {
 
@@ -15,4 +16,6 @@ public interface IExp {
     default IValue eval(IDictionary<String, IValue> symTable) throws MyException {
         return eval(symTable, new MyHeap());
     }
+
+    IType typecheck(IDictionary<String, IType> typeEnv) throws MyException;
 }

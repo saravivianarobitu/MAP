@@ -1,6 +1,8 @@
 package interpreter.model.stmt;
 
 import interpreter.model.PrgState;
+import interpreter.model.adt.IDictionary;
+import interpreter.model.type.IType;
 
 import java.util.Optional;
 
@@ -9,6 +11,14 @@ public record NopStmt() implements IStmt {
     @Override
     public Optional<PrgState> execute(PrgState state) {
         return Optional.empty();
+    }
+
+    // A6
+    @Override
+    public IDictionary<String, IType> typecheck(IDictionary<String, IType> typeEnv) {
+
+        // Nothing to check or change
+        return typeEnv;
     }
 
     @Override
