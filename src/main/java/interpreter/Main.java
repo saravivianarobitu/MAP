@@ -1,7 +1,9 @@
 package interpreter;
 
 import interpreter.controller.Controller;
+import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
+import interpreter.model.adt.MyDictionary;
 import interpreter.model.stmt.IStmt;
 import interpreter.repository.Repository;
 import interpreter.view.Examples;
@@ -36,6 +38,24 @@ public class Main {
         for (int i = 0; i < programs.size(); i++) {
 
             IStmt program = programs.get(i);
+
+            // A6
+            try {
+                // Check the program before execution
+                program.typecheck(new MyDictionary<>());
+
+            } catch (MyException e) {
+
+                // Display the type checking error
+                System.out.println(
+                        "Example " + (i + 1) +
+                                " rejected by the type checker: " +
+                                e.getMessage()
+                );
+
+                // Skip the invalid program
+                continue;
+            }
 
             PrgState state = PrgState.of(program);
 
