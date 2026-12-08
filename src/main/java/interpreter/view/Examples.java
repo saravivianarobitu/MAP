@@ -367,4 +367,28 @@ public class Examples {
                             )
                     )
             );
+
+    // A6 - Invalid assignment
+    // Assign a boolean to an integer variable
+    public static final IStmt EX12 = sequence(
+            new VarDeclStmt("v", new IntType()),
+            new AssignStmt("v", new ValueExp(new BoolValue(true)))
+    );
+
+    // A6 - Invalid heap allocation
+    // Store a boolean in an integer reference
+    public static final IStmt EX13 = sequence(
+            new VarDeclStmt("a", new RefType(new IntType())),
+            new NewStmt("a", new ValueExp(new BoolValue(true)))
+    );
+
+    // A6 - Invalid while condition
+    // Use an integer instead of a boolean
+    public static final IStmt EX14 = sequence(
+            new VarDeclStmt("v", new IntType()),
+            new WhileStmt(
+                    new VarExp("v"),
+                    new PrintStmt(new VarExp("v"))
+            )
+    );
 }

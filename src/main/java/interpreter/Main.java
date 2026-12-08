@@ -28,7 +28,12 @@ public class Main {
                 Examples.EX8,
                 Examples.EX9,
                 Examples.EX10,
-                Examples.EX11
+                Examples.EX11,
+
+                // A6 - Programs with type errors
+                Examples.EX12,
+                Examples.EX13,
+                Examples.EX14
         );
 
         TextMenu menu = new TextMenu();
