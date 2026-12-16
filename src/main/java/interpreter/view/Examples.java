@@ -370,6 +370,8 @@ public class Examples {
 
     // A6 - Invalid assignment
     // Assign a boolean to an integer variable
+    //int v;
+    //v = true;
     public static final IStmt EX12 = sequence(
             new VarDeclStmt("v", new IntType()),
             new AssignStmt("v", new ValueExp(new BoolValue(true)))
@@ -377,6 +379,8 @@ public class Examples {
 
     // A6 - Invalid heap allocation
     // Store a boolean in an integer reference
+    //Ref int a;
+    //new(a, true);
     public static final IStmt EX13 = sequence(
             new VarDeclStmt("a", new RefType(new IntType())),
             new NewStmt("a", new ValueExp(new BoolValue(true)))
@@ -384,6 +388,8 @@ public class Examples {
 
     // A6 - Invalid while condition
     // Use an integer instead of a boolean
+    //int v;
+    //while (v) print(v);
     public static final IStmt EX14 = sequence(
             new VarDeclStmt("v", new IntType()),
             new WhileStmt(
