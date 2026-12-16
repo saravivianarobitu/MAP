@@ -148,4 +148,49 @@ public class Controller {
             executor.shutdownNow();
         }
     }
+
+    // A7 - Execute one round of all active program states
+    public boolean runOneRound() throws MyException, InterruptedException {
+
+        if (executor == null) {
+            executor = Executors.newFixedThreadPool(2);
+        }
+
+        List<PrgState> prgList = removeCompletedPrg(repo.getPrgList());
+
+        if (prgList.isEmpty()) {
+            shutdown();
+            return false;
+        }
+
+        try {
+            collectGarbage(prgList);
+            oneStepForAllPrg(prgList);
+
+            return true;
+
+        } catch (MyException | InterruptedException e) {
+            shutdown();
+            throw e;
+        }
+    }
+
+    // A7 - Check if all program states have finished
+    public boolean isFinished() {
+        return removeCompletedPrg(repo.getPrgList()).isEmpty();
+    }
+
+
+    // A7 - Provide program states to the GUI
+    public List<PrgState> getPrgList() {
+        return repo.getPrgList();
+    }
+
+    // A7 - Shut down the executor
+    public void shutdown() {
+        if (executor != null) {
+            executor.shutdownNow();
+            executor = null;
+        }
+    }
 }
