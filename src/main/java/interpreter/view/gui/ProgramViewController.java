@@ -3,6 +3,7 @@ package interpreter.view.gui;
 import interpreter.controller.Controller;
 import interpreter.model.PrgState;
 import interpreter.model.value.IValue;
+import interpreter.exceptions.MyException;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -151,8 +152,46 @@ public class ProgramViewController {
                 .toList();
     }
 
+    // A7 - Execute one round and refresh the GUI
     @FXML
     private void handleRunOneStep() {
-        // Implemented in the next step
+
+        try {
+
+            // Execute one step for every active program state
+            controller.runOneRound();
+
+        } catch (MyException e) {
+
+            // Stop execution when an error occurs
+            runButton.setDisable(true);
+            controller.shutdown();
+
+            new Alert(
+                    Alert.AlertType.ERROR,
+                    "Execution error: " + e.getMessage()
+            ).showAndWait();
+
+        } catch (InterruptedException e) {
+
+            Thread.currentThread().interrupt();
+            runButton.setDisable(true);
+            controller.shutdown();
+        }
+
+        // Update all graphical components
+        refresh();
+
+        // Check if the program has finished
+        if (controller.isFinished() && !runButton.isDisabled()) {
+
+            runButton.setDisable(true);
+            controller.shutdown();
+
+            new Alert(
+                    Alert.AlertType.INFORMATION,
+                    "The program has finished."
+            ).showAndWait();
+        }
     }
 }
