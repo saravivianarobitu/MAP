@@ -4,6 +4,7 @@ import interpreter.model.exp.*;
 import interpreter.model.stmt.*;
 import interpreter.model.type.*;
 import interpreter.model.value.*;
+import java.util.List;
 
 public class Examples {
 
@@ -397,4 +398,24 @@ public class Examples {
                     new PrintStmt(new VarExp("v"))
             )
     );
+
+    // A7 - Return all example programs for the GUI
+    public static List<IStmt> all() {
+        return List.of(
+                EX1,
+                EX2,
+                EX3,
+                EX4,
+                EX5,
+                EX6,
+                EX7,
+                EX8,
+                EX9,
+                EX10,
+                EX11,
+                EX12,
+                EX13,
+                EX14
+        );
+    }
 }
