@@ -1,5 +1,8 @@
 plugins {
     application
+
+    // A7 - JavaFX plugin
+    id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
 repositories {
@@ -17,8 +20,14 @@ java {
     }
 }
 
+// A7 - JavaFX configuration
+javafx {
+    version = "25"
+    modules = listOf("javafx.controls", "javafx.fxml")
+}
+
 application {
-    mainClass = "interpreter.Main"
+    mainClass = "interpreter.view.gui.GuiMain"
 }
 
 tasks.named<JavaExec>("run") {
@@ -26,7 +35,14 @@ tasks.named<JavaExec>("run") {
     workingDir = rootDir
 }
 
+// A7 - Keep the original text menu available
+tasks.register<JavaExec>("runText") {
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "interpreter.Main"
+    standardInput = System.`in`
+    workingDir = rootDir
+}
+
 tasks.named<Test>("test") {
     useJUnitPlatform()
 }
-
